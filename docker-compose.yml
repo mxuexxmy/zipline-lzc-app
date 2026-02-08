@@ -1,0 +1,34 @@
+services:
+  postgresql:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: zipline
+      POSTGRES_PASSWORD: HSc8PZsR1zlAVYMFlRvcwrFRPwgmN1dx
+      POSTGRES_DB: zipline
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'zipline']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  zipline:
+    image: ghcr.io/diced/zipline
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgres://zipline:HSc8PZsR1zlAVYMFlRvcwrFRPwgmN1dx@postgresql:5432/zipline
+      - CORE_SECRET=XFQJenn8jYIuNePakrvXBmk3BMtZuJye
+    depends_on:
+      - postgresql
+    volumes:
+      - './uploads:/zipline/uploads'
+      - './public:/zipline/public'
+      - './themes:/zipline/themes'
+
+volumes:
+  pgdata:

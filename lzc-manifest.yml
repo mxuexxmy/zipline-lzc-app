@@ -1,0 +1,42 @@
+lzc-sdk-version: "0.1"
+name: Zipline
+package: xyz.mxue.zipline
+version: 0.0.1
+description: ShareX/文件上传服务器易于使用、功能丰富且设置简便！
+homepage: https://github.com/diced/zipline
+author: diced
+application:
+  subdomain: zipline
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://zipline.xyz.mxue.zipline.lzcapp:3000/
+services:
+  postgresql:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:fe67e4672c6b83a8
+    environment:
+      - POSTGRES_USER=zipline
+      - POSTGRES_PASSWORD=HSc8PZsR1zlAVYMFlRvcwrFRPwgmN1dx
+      - POSTGRES_DB=zipline
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+    health_check:
+      test:
+        - CMD
+        - pg_isready
+        - -U
+        - zipline
+  zipline:
+    image: registry.lazycat.cloud/mxuexxmy/diced/zipline:19eeb7dd25d20ddb
+    environment:
+      - DATABASE_URL=postgres://zipline:HSc8PZsR1zlAVYMFlRvcwrFRPwgmN1dx@postgresql.xyz.mxue.zipline.lzcapp:5432/zipline
+      - CORE_SECRET=XFQJenn8jYIuNePakrvXBmk3BMtZuJye
+    depends_on:
+      - postgresql
+    binds:
+      - /lzcapp/var/uploads:/zipline/uploads
+      - /lzcapp/var/public:/zipline/public
+      - /lzcapp/var/themes:/zipline/themes

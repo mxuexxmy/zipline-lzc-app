@@ -1,0 +1,42 @@
+{
+  "name": "zipline",
+  "package": "xyz.mxue.zipline",
+  "description": "ShareX/文件上传服务器易于使用、功能丰富且设置简便！",
+  "homepage": "https://github.com/diced/zipline",
+  "author": "diced",
+  "app_features": [],
+  "subdomain": "zipline",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "zipline_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_postgres_16": {
+    "originalImage": "postgres:16",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:fe67e4672c6b83a8",
+    "timestamp": "2025-04-01T14:25:32.162Z"
+  },
+  "postgresql_volume_pgdata_/var/lib/postgresql/data_action": "emptyDir",
+  "postgresql_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_ghcr.io_diced_zipline": {
+    "originalImage": "ghcr.io/diced/zipline",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/diced/zipline:19eeb7dd25d20ddb",
+    "timestamp": "2025-04-01T14:26:38.034Z"
+  },
+  "zipline_volume_/zipline/uploads_action": "emptyDir",
+  "zipline_volume_/zipline/uploads_location": "app_data",
+  "zipline_volume_/zipline/public_action": "emptyDir",
+  "zipline_volume_/zipline/public_location": "app_data",
+  "zipline_volume_/zipline/themes_action": "emptyDir",
+  "zipline_volume_/zipline/themes_location": "app_data"
+}
